@@ -53,6 +53,22 @@ waypoint_test = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 test_vals = ["roygbv", "vbgyor", "vvvvvv"]
 test_part2 = "rybryb"
 
+def parse_numbers_part2(text):
+    nchar = len(text)
+    for n in range(3, nchar):
+        for num in numbers:
+            if num in text[:n]:
+                text = text.replace(num, str(dict_numbers[num]), 1)
+                break
+            else:
+                continue
+            break
+        for num in numbers:
+            if num in text[-n:]:
+                text = text.replace(num, str(dict_numbers[num]), 1)
+                break
+            break
+    return text
 
 def solve_day2_part2(file_path):
     letters = pd.read_table(file_path, header=None)[0].values[0]
